@@ -1,0 +1,30 @@
+[package]
+name = "cambill"
+version = "0.14.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Rust server SDK for CamBill: payments, invoices, subscriptions, KHQR and webhooks"
+license = "MIT"
+repository = "https://github.com/cubetiqlabs/cambill-sdk-rust"
+keywords = ["cambill", "khqr", "payments", "billing", "sdk"]
+categories = ["api-bindings", "web-programming::http-client"]
+
+[dependencies]
+hex = "0.4"
+hmac = "0.13"
+httpdate = "1.0"
+rand = "0.10"
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "http2", "charset", "system-proxy"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.11"
+subtle = "2.6"
+thiserror = "2.0"
+tokio = { version = "1", features = ["time"] }
+url = "2"
+uuid = { version = "1", features = ["v4"] }
+zeroize = { version = "1.8", features = ["derive"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+wiremock = "0.6"
