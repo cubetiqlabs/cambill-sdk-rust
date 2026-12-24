@@ -98,7 +98,7 @@ async fn payments(client: &Client) -> cambill::Result<()> {
     let intent = client
         .payment_intents()
         .create(&PaymentIntentInput {
-            external_id: Some("order_1001".into()), // your id; creating twice returns the same intent
+            external_id: Some("order_1001".into()), // your own reference
             description: Some("Order 1001".into()),
             ..PaymentIntentInput::new(1050, Currency::Usd) // $10.50
         })
@@ -113,6 +113,16 @@ async fn payments(client: &Client) -> cambill::Result<()> {
         })
         .await?;
     println!("{:?}", intent.qr_string.or(intent.qr_error));
+
+    let intent = client
+        .payment_intents()
+        .create(&PaymentIntentInput {
+            external_id: Some("order_1001".into()),
+            reissue: Some(true), // only when the payment that has it expired
+            ..PaymentIntentInput::new(1050, Currency::Usd)
+        })
+        .await?;
+    println!("{} {:?}", intent.id, intent.warning);
 
     match client.payment_intents().retrieve("pi_test_missing").await {
         Ok(intent) => println!("{:?}", intent.status),

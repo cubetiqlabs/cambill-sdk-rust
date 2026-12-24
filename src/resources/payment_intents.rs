@@ -29,19 +29,24 @@ pub struct PaymentIntentInput {
     pub amount: i64,
     /// Currency code (`USD` or `KHR`).
     pub currency: Currency,
-    /// Optional merchant external reference ID.
+    /// Your own reference, such as an order number: plain text, up to 30 characters.
+    /// Reusing an open or paid payment's returns that payment, with `reused` and
+    /// `warning`; reusing an expired one's is a 409 without `reissue`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub external_id: Option<String>,
-    /// Optional CamBill customer ID.
+    /// When `external_id` belongs to an expired payment, create a new one with it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reissue: Option<bool>,
+    /// Your own id for the customer, up to 255 characters.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub customer_id: Option<String>,
-    /// Optional human-readable description.
+    /// Shown to the payer, up to 120 characters.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
-    /// Optional opaque metadata string.
+    /// Your own notes, never shown to the payer, up to 500 characters.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metadata: Option<String>,
-    /// Expiration window in minutes (`5..=43200`).
+    /// Minutes until it expires (`5..=43200`, default 1440).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub expires_in: Option<u32>,
     /// Return this method's QR with the payment: `bakong_khqr`, `abapay_khqr` or `aba_link`.
@@ -63,6 +68,7 @@ impl PaymentIntentInput {
             amount,
             currency,
             external_id: None,
+            reissue: None,
             customer_id: None,
             description: None,
             metadata: None,
@@ -140,6 +146,12 @@ pub struct PaymentIntent {
     /// Hosted checkout link.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub payment_link: Option<String>,
+    /// On create, `true` when `external_id` was already used: nothing new was created.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reused: Option<bool>,
+    /// On create, with `reused`: what happened, for a person to read.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub warning: Option<String>,
     /// KHQR EMV payload string.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub qr_string: Option<String>,

@@ -253,6 +253,31 @@ async fn newer_routes() {
 }
 
 #[tokio::test]
+async fn reissue_a_payment() {
+    let server = MockServer::start().await;
+    Mock::given(method("POST"))
+        .and(path("/v1/payment-intents"))
+        .and(body_json(json!({"amount": 100, "currency": "USD", "external_id": "order_1", "reissue": true})))
+        .respond_with(ResponseTemplate::new(201).set_body_json(json!({
+            "id": "pi_1", "object": "payment_intent", "mode": "test", "amount": 100, "currency": "USD",
+            "status": "requires_payment_method", "reused": true, "warning": "already used", "created_at": "x", "settled_at": null
+        })))
+        .mount(&server)
+        .await;
+    let pi = client(&server)
+        .payment_intents()
+        .create(&PaymentIntentInput {
+            external_id: Some("order_1".into()),
+            reissue: Some(true),
+            ..PaymentIntentInput::new(100, Currency::Usd)
+        })
+        .await
+        .unwrap();
+    assert_eq!(pi.reused, Some(true));
+    assert_eq!(pi.warning.as_deref(), Some("already used"));
+}
+
+#[tokio::test]
 async fn open_data() {
     let server = MockServer::start().await;
     Mock::given(path("/v1/opendata"))
