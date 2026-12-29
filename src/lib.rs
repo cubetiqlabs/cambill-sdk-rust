@@ -29,9 +29,9 @@ pub use khqr::{KhqrFormat, KhqrOptions, khqr_image_url, render_khqr};
 pub use opendata::{OpenData, OpenDataOptions, get_open_data, list_open_data_days};
 pub use types::{
     Currency, Event, EventType, InstallmentDetails, InvoiceInstallmentPaidData,
-    InvoiceOverpaidData, ListParams, Metadata, Mode, OverpaymentDetails, Page, PastDueInvoice,
-    SubscriptionInvoiceCreatedData, SubscriptionInvoiceDetails, SubscriptionPastDueData,
-    SubscriptionUpgradeData, UpgradeInvoice,
+    InvoiceOverpaidData, InvoicePaymentMismatchData, ListParams, Metadata, MismatchDetails, Mode,
+    OverpaymentDetails, Page, PastDueInvoice, SubscriptionInvoiceCreatedData,
+    SubscriptionInvoiceDetails, SubscriptionPastDueData, SubscriptionUpgradeData, UpgradeInvoice,
 };
 pub use webhook::{
     VerifyWebhookInput, construct_event, decode_event_data, sign_webhook, verify_webhook,

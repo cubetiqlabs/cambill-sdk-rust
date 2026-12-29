@@ -107,6 +107,9 @@ pub enum EventType {
     /// `invoice.overpaid`
     #[serde(rename = "invoice.overpaid")]
     InvoiceOverpaid,
+    /// `invoice.payment_mismatch`
+    #[serde(rename = "invoice.payment_mismatch")]
+    InvoicePaymentMismatch,
     /// `customer.created`
     #[serde(rename = "customer.created")]
     CustomerCreated,
@@ -186,6 +189,28 @@ pub struct InvoiceOverpaidData {
     pub invoice: Invoice,
     /// Overpayment details.
     pub overpayment: OverpaymentDetails,
+}
+
+/// The payment an `invoice.payment_mismatch` event reports.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MismatchDetails {
+    /// PaymentIntent the invoice could not take.
+    pub payment_intent_id: String,
+    /// Its amount in minor units.
+    pub amount: i64,
+    /// Its currency.
+    pub currency: Currency,
+}
+
+/// Data payload for `invoice.payment_mismatch` webhook events: a payment the
+/// invoice could not take. Refund it.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct InvoicePaymentMismatchData {
+    /// The underlying invoice fields.
+    #[serde(flatten)]
+    pub invoice: Invoice,
+    /// The payment to refund.
+    pub mismatch: MismatchDetails,
 }
 
 /// The installment an `invoice.installment_paid` event reports.

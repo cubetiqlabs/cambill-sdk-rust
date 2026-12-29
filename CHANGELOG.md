@@ -2,6 +2,10 @@
 
 The CamBill SDKs share one version. Releases before 0.15.0 are in the [Node SDK's changelog](https://github.com/cubetiqlabs/cambill-sdk-node/blob/main/CHANGELOG.md).
 
+## 0.16.0
+
+- New webhook `invoice.payment_mismatch`: a payment arrived that the invoice could not take, such as an installment paid twice (refund it); `EventType::InvoicePaymentMismatch`, with `InvoicePaymentMismatchData`.
+
 ## 0.15.1
 
 - No changes to the SDK's code. This is the first version published automatically from its GitHub repository.
